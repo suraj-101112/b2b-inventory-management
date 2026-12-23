@@ -1,90 +1,109 @@
-\# B2B Inventory Management System
+# B2B Inventory Management System
 
+A web-based B2B inventory management system built with Java, Spring Boot, React and MySQL. Administrators can manage products, suppliers, retailers, stock, orders and payments, and view business reports from a single dashboard.
 
+The project started as a Java + JDBC console application (in `src`) and was extended with a REST API backend and a React frontend.
 
-\## Project Overview
+## Features
 
-The B2B Inventory Management System is a web-based application developed to manage business inventory and B2B transactions efficiently.
+- Admin login
+- Products: add, edit, delete (with supplier dropdown)
+- Suppliers and retailers: add, edit, delete
+- Inventory: add stock, set quantity, low-stock highlighting
+- Orders: create orders for a retailer and update order status
+- Payments: record payments against an order and update payment status
+- Reports: totals for products, suppliers, retailers, orders and payments, plus stock and payment reports
 
+## Tech Stack
 
+- Backend: Java, Spring Boot, Spring JDBC, REST API
+- Frontend: React (Vite), HTML, CSS, JavaScript
+- Database: MySQL
+- Console version: Java, JDBC
 
-It helps administrators manage products, suppliers, retailers, stock, orders, payments and reports.
+## Project Structure
 
+```
+backend/    Spring Boot REST API
+frontend/   React application
+database/   MySQL script (tables and sample data)
+src/        Original Java console application
+lib/        MySQL connector for the console application
+start.bat   Starts backend and frontend together (Windows)
+```
 
+## How to Run
 
-\## Technologies Used
+### Prerequisites
 
-\- Java
+- JDK 21 or newer
+- Node.js
+- MySQL 8
 
-\- Spring Boot
+### 1. Set up the database
 
-\- JDBC
+Import the script into MySQL (MySQL Workbench, or the command line):
 
-\- MySQL
+```
+mysql -u root -p < database/b2b_inventory.sql
+```
 
-\- React.js
+### 2. Set the database password
 
-\- HTML
+The password is read from an environment variable, so it is never stored in the code. On Windows:
 
-\- CSS
+```
+setx DB_PASSWORD "your_mysql_password"
+```
 
-\- REST API
+Open a new terminal after this.
 
+### 3. Install frontend packages (first time only)
 
+```
+cd frontend
+npm install
+```
 
-\## Main Modules
+### 4. Start the application
 
-1\. Admin Login
+Windows: double-click `start.bat` (or run `.\start.bat`).
 
-2\. Product Management
+Or start each part manually in two terminals:
 
-3\. Supplier Management
+```
+cd backend
+.\mvnw.cmd spring-boot:run
+```
 
-4\. Retailer Management
+```
+cd frontend
+npm run dev
+```
 
-5\. Inventory Management
+Open http://localhost:5173
 
-6\. Order Management
+### Demo login
 
-7\. Payment Management
+- Username: `demo`
+- Password: `demo123`
 
-8\. Reports
+## Screenshots
 
+<!-- Add screenshots here, for example:
+![Login](screenshots/login.png)
+![Products](screenshots/products.png)
+![Reports](screenshots/reports.png)
+-->
 
+## Future Improvements
 
-\## Project Structure
+- Order items with automatic stock deduction (the `order_details` table already exists)
+- JWT authentication and password hashing
+- Search, filters and pagination
+- Charts on the reports page
+- Online deployment
 
-\- backend: Java Spring Boot application
+## Developer
 
-\- frontend: React application
-
-\- lib: MySQL connector
-
-
-
-\## How to Run the Project
-
-1\. Configure the MySQL database.
-
-2\. Configure database credentials in the backend.
-
-3\. Start the Spring Boot backend.
-
-4\. Open the frontend folder.
-
-5\. Run npm install.
-
-6\. Run npm run dev.
-
-
-
-\## Project Objective
-
-To simplify B2B inventory operations and improve the management of products, stock, suppliers, retailers and business transactions.
-
-
-
-\## Developer
-
-Suraj Survase
-
+Suraj Survase ([GitHub](https://github.com/suraj-101112))
