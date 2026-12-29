@@ -71,8 +71,10 @@ public class OrderController {
     }
 
     @DeleteMapping("/{id}")
+    @org.springframework.transaction.annotation.Transactional
     public void delete(@PathVariable int id) {
         try {
+            jdbc.update("DELETE FROM order_details WHERE order_id = ?", id);
             jdbc.update("DELETE FROM orders WHERE order_id = ?", id);
         } catch (DataIntegrityViolationException e) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
