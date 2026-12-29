@@ -10,7 +10,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "${FRONTEND_URL:http://localhost:5173}")
+@CrossOrigin(origins = "http://localhost:5173")
 public class AuthController {
 
     private final JdbcTemplate jdbc;

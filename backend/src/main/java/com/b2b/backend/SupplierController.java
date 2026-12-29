@@ -11,7 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/suppliers")
-@CrossOrigin(origins = "${FRONTEND_URL:http://localhost:5173}")
+@CrossOrigin(origins = "http://localhost:5173")
 public class SupplierController {
 
     private final JdbcTemplate jdbc;

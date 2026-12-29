@@ -12,7 +12,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/orders")
-@CrossOrigin(origins = "${FRONTEND_URL:http://localhost:5173}")
+@CrossOrigin(origins = "http://localhost:5173")
 public class OrderController {
 
     private final JdbcTemplate jdbc;
@@ -71,10 +71,8 @@ public class OrderController {
     }
 
     @DeleteMapping("/{id}")
-    @org.springframework.transaction.annotation.Transactional
     public void delete(@PathVariable int id) {
         try {
-            jdbc.update("DELETE FROM order_details WHERE order_id = ?", id);
             jdbc.update("DELETE FROM orders WHERE order_id = ?", id);
         } catch (DataIntegrityViolationException e) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,

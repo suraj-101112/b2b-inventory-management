@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = `${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/suppliers`;
+const API = "http://localhost:8080/api/suppliers";
 const empty = { supplier_name: "", company_name: "", phone: "", email: "", address: "" };
 
 function SuppliersPage() {
