@@ -32,8 +32,8 @@ function InventoryPage() {
     if (!res.ok) {
       alert(
         res.status === 400
-          ? "Product ya quantity galat hai (quantity 0 se zyada honi chahiye)"
-          : "Stock add nahi hua (status " + res.status + ")"
+          ? "Invalid product or quantity (quantity 0 se zyada honi chahiye)"
+          : "Stock could not be added (status " + res.status + ")"
       );
       return;
     }
@@ -43,11 +43,11 @@ function InventoryPage() {
   };
 
   const handleSet = async (item) => {
-    const input = window.prompt(`${item.product_name} ka naya stock kitna karna hai?`, item.quantity);
+    const input = window.prompt(`${item.product_name} Enter the new stock quantity for?`, item.quantity);
     if (input === null) return;
     const q = Number(input);
     if (input.trim() === "" || !Number.isInteger(q) || q < 0) {
-      alert("0 ya usse zyada poora number daalo");
+      alert("Enter a whole number that is 0 or greater");
       return;
     }
     const res = await fetch(`${API}/${item.product_id}`, {
@@ -56,17 +56,17 @@ function InventoryPage() {
       body: JSON.stringify({ quantity: q }),
     });
     if (!res.ok) {
-      alert("Update nahi hua (status " + res.status + ")");
+      alert("Update failed (status " + res.status + ")");
       return;
     }
     load();
   };
 
   const handleDelete = async (item) => {
-    if (!window.confirm(`${item.product_name} ki inventory entry delete karni hai?`)) return;
+    if (!window.confirm(`${item.product_name} Do you want to delete the inventory entry for?`)) return;
     const res = await fetch(`${API}/${item.product_id}`, { method: "DELETE" });
     if (!res.ok) {
-      alert("Delete nahi hua (status " + res.status + ")");
+      alert("Delete failed (status " + res.status + ")");
       return;
     }
     load();
