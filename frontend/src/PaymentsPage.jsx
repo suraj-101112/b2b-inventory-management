@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:8080/api/payments";
-const ORDERS_API = "http://localhost:8080/api/orders";
+const API = `${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/payments`;
+const ORDERS_API = `${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/orders`;
 const METHODS = ["Cash", "UPI", "Card", "Net Banking", "Cheque"];
 const STATUSES = ["Pending", "Paid", "Failed"];
 

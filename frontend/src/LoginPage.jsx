@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API = "http://localhost:8080/api/auth/login";
+const API = `${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/auth/login`;
 
 const COLORS = {
   blue: "#3F6C9B",

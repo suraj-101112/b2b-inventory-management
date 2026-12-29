@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:8080/api/orders";
-const RETAILERS_API = "http://localhost:8080/api/retailers";
+const API = `${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/orders`;
+const RETAILERS_API = `${import.meta.env.VITE_API_URL || "http://localhost:8080"}/api/retailers`;
 const STATUSES = ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"];
 
 const formatDate = (v) => {
