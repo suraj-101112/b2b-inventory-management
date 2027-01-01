@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:8080/api/inventory";
-const PRODUCTS_API = "http://localhost:8080/api/products";
+const API = `${import.meta.env.VITE_API_BASE_URL || "http://localhost:8080"}/api/inventory`;
+const PRODUCTS_API = `${import.meta.env.VITE_API_BASE_URL || "http://localhost:8080"}/api/products`;
 
 const formatDate = (v) => {
   if (!v) return "-";
