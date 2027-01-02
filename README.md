@@ -4,6 +4,12 @@ A web-based B2B inventory management system built with Java, Spring Boot, React 
 
 The project started as a Java + JDBC console application (in `src`) and was extended with a REST API backend and a React frontend.
 
+## Live Demo
+
+- Website: https://b2b-inventory-web.vercel.app
+- Demo login: `demo` / `demo123`
+- Hosting: Vercel (frontend and backend), TiDB Cloud (database)
+
 ## Features
 
 - Admin login
@@ -102,7 +108,6 @@ Open http://localhost:5173
 - JWT authentication and password hashing
 - Search, filters and pagination
 - Charts on the reports page
-- Online deployment
 
 ## Developer
 
